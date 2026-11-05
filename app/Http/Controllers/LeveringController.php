@@ -2,31 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Magazijn;
-use App\Models\Product;
-use App\Models\ProductPerLeverancier;
+use Illuminate\Support\Facades\DB;
 
 class LeveringController extends Controller
 {
     public function show($productId)
     {
-        $product = Product::find($productId);
-        $magazijn = Magazijn::where('ProductId', $productId)->first();
+        // Product ophalen
+        $product = DB::table('Product')->where('Id', $productId)->first();
 
-        $leveringen = ProductPerLeverancier::with('leverancier')
-            ->where('ProductId', $productId)
-            ->orderBy('DatumLevering', 'asc')
+        // Magazijn voorraad ophalen
+        $magazijn = DB::table('Magazijn')->where('ProductId', $productId)->first();
+
+        // Leveringen en leverancier ophalen
+        $leveringen = DB::table('ProductPerLeverancier')
+            ->join('Leverancier', 'ProductPerLeverancier.LeverancierId', '=', 'Leverancier.Id')
+            ->where('ProductPerLeverancier.ProductId', $productId)
+            ->select(
+                'ProductPerLeverancier.*',
+                'Leverancier.Naam as LeverancierNaam',
+                'Leverancier.ContactPersoon',
+                'Leverancier.LeverancierNummer',
+                'Leverancier.Mobiel'
+            )
+            ->orderBy('ProductPerLeverancier.DatumLevering', 'asc')
             ->get();
 
-        $leverancier = $leveringen->first()?->leverancier;
+        $leverancier = $leveringen->first();
 
         // Controleren of er voorraad is
         $heeftVoorraad = true;
-        $geenVoorraadMelding = '';
+        $geenVoorraadMelding = "";
 
-        if (! $magazijn || $magazijn->AantalAanwezig === null || $magazijn->AantalAanwezig == 0) {
+        if (!$magazijn || $magazijn->AantalAanwezig === null || $magazijn->AantalAanwezig == 0) {
             $heeftVoorraad = false;
-            $geenVoorraadMelding = 'Er is van dit product op dit moment geen voorraad aanwezig, de verwachte eerstvolgende levering is: 30-04-2023';
+            $geenVoorraadMelding = "Er is van dit product op dit moment geen voorraad aanwezig, de verwachte eerstvolgende levering is: 30-04-2023";
         }
 
         return view('levering.show', [
@@ -35,7 +45,7 @@ class LeveringController extends Controller
             'leveringen' => $leveringen,
             'leverancier' => $leverancier,
             'heeftVoorraad' => $heeftVoorraad,
-            'geenVoorraadMelding' => $geenVoorraadMelding,
+            'geenVoorraadMelding' => $geenVoorraadMelding
         ]);
     }
 }
