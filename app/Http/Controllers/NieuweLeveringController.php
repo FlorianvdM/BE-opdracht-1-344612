@@ -10,9 +10,10 @@ class NieuweLeveringController extends Controller
     // Wireframe 04: het formulier "Levering product" tonen
     public function create(int $leverancierId, int $productId)
     {
-        $info = Levering::vindProductVanLeverancier($leverancierId, $productId);
+        // Het model roept de stored procedure spGetProductLeveringDetails aan
+        $info = Levering::getProductLeveringDetails($leverancierId, $productId);
 
-        // Levert deze leverancier dit product niet? Dan een 404-pagina
+        // Bestaat de leverancier of het product niet? Dan een 404-pagina
         abort_if($info === null, 404);
 
         return view('leverancier.levering', [
@@ -24,7 +25,7 @@ class NieuweLeveringController extends Controller
     // De knop "Sla op": gegevens controleren en de levering opslaan
     public function store(Request $request, int $leverancierId, int $productId)
     {
-        $info = Levering::vindProductVanLeverancier($leverancierId, $productId);
+        $info = Levering::getProductLeveringDetails($leverancierId, $productId);
         abort_if($info === null, 404);
 
         // Controleer wat de gebruiker heeft ingevuld
@@ -39,16 +40,9 @@ class NieuweLeveringController extends Controller
             'datum_eerstvolgende_levering.date'     => 'Vul een geldige datum in.',
         ]);
 
-        // De stored procedure slaat de levering op en verhoogt de voorraad
-        $gelukt = Levering::toevoegen(
-            $leverancierId,
-            $productId,
-            (int) $gegevens['aantal'],
-            $gegevens['datum_eerstvolgende_levering']
-        );
-
-        // Scenario 02: het product wordt niet meer geproduceerd
-        if (!$gelukt) {
+        // Scenario 02: het product wordt niet meer geproduceerd.
+        // Bij deze aanpak controleert de CONTROLLER dit, de stored procedure slaat alleen op.
+        if (!$info->ProductIsActief) {
             return view('leverancier.levering', [
                 'info'    => $info,
                 'melding' => 'Het product ' . $info->ProductNaam . ' van de leverancier '
@@ -56,7 +50,16 @@ class NieuweLeveringController extends Controller
             ]);
         }
 
-        // Scenario 01: terug naar Geleverde producten, met een bevestiging
+        // Scenario 01: de stored procedure spVoegProductLeveringToe slaat de levering op
+        // en verhoogt de voorraad in het magazijn
+        Levering::voegLeveringToe(
+            $leverancierId,
+            $productId,
+            (int) $gegevens['aantal'],
+            $gegevens['datum_eerstvolgende_levering']
+        );
+
+        // Terug naar Geleverde producten, met een bevestiging
         return redirect()
             ->route('leveranciers.producten', $leverancierId)
             ->with('status', 'De levering van ' . $info->ProductNaam . ' is toegevoegd aan het magazijn.');

@@ -1,11 +1,11 @@
 <x-app-layout>
-    <!-- Scenario 02: bij een melding na 4 seconden terug naar Geleverde producten -->
+    {{-- Scenario 02: bij een melding na 4 seconden terug naar Geleverde producten --}}
     @if ($melding)
         <x-slot name="head">
             <meta http-equiv="refresh" content="4; url={{ route('leveranciers.producten', $info->LeverancierId) }}">
         </x-slot>
 
-        <!-- Rode pop-up bovenaan het scherm met de melding -->
+        {{-- Rode pop-up bovenaan het scherm met de melding --}}
         <x-popup type="fout">{{ $melding }}</x-popup>
     @endif
 
@@ -17,21 +17,22 @@
                     <u>Levering product</u>
                 </h1>
 
-                <!-- Gegevens van de leverancier en het product -->
-                <div class="mb-6 space-y-1 text-base text-gray-900">
-                    <p>Leverancier: {{ $info->LeverancierNaam }}</p>
+                {{-- Gegevens van het product en de leverancier (Wireframe 04) --}}
+                <div class="mb-6 space-y-1 text-gray-900">
                     <p>Product: {{ $info->ProductNaam }}</p>
+                    <p>Leverancier: {{ $info->LeverancierNaam }}</p>
+                    <p>Contactpersoon: {{ $info->ContactPersoon }}</p>
+                    <p>Mobiel: {{ $info->Mobiel }}</p>
                 </div>
 
-                <!-- Het formulier voor een nieuwe levering.
-                     Bij een melding staat alles uit, de ingevulde waarden blijven zichtbaar. -->
+                {{-- Bij een melding staat het formulier uit; de ingevulde waarden blijven zichtbaar --}}
                 <form method="POST"
                       action="{{ route('leveranciers.levering.store', [$info->LeverancierId, $info->ProductId]) }}"
                       class="max-w-md space-y-4">
                     @csrf
 
                     <div>
-                        <label for="aantal" class="block mb-1 text-base">Aantal producteenheden</label>
+                        <label for="aantal" class="block mb-1">Aantal producteenheden</label>
                         <input type="number" id="aantal" name="aantal" min="1"
                                value="{{ old('aantal', request('aantal')) }}"
                                @disabled($melding)
@@ -42,7 +43,7 @@
                     </div>
 
                     <div>
-                        <label for="datum_eerstvolgende_levering" class="block mb-1 text-base">Datum eerstvolgende levering</label>
+                        <label for="datum_eerstvolgende_levering" class="block mb-1">Datum eerstvolgende levering</label>
                         <input type="date" id="datum_eerstvolgende_levering" name="datum_eerstvolgende_levering"
                                value="{{ old('datum_eerstvolgende_levering', request('datum_eerstvolgende_levering')) }}"
                                @disabled($melding)
@@ -52,16 +53,14 @@
                         @enderror
                     </div>
 
-                    <div>
-                        <button type="submit" @disabled($melding)
-                                class="border border-black px-6 py-2 hover:bg-gray-100 disabled:opacity-50">
-                            Sla op
-                        </button>
-                    </div>
+                    <button type="submit" @disabled($melding)
+                            class="border border-black px-6 py-2 hover:bg-gray-100 disabled:opacity-50">
+                        Sla op
+                    </button>
                 </form>
 
-                <!-- Home en Terug naar Geleverde producten, onder het formulier -->
-                <x-terug-knoppen :terug="route('leveranciers.producten', $info->LeverancierId)" terug-tekst="Terug naar geleverde producten" />
+                {{-- Knoppen Terug (naar Geleverde producten) en Home --}}
+                <x-terug-knoppen :terug="route('leveranciers.producten', $info->LeverancierId)" />
 
             </div>
         </div>

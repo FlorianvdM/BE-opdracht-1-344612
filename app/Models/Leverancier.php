@@ -2,53 +2,63 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
-use PDO;
 
-/**
- * Model voor leveranciers.
- * Alle data wordt opgehaald met PDO en stored procedures.
- */
-class Leverancier
+class Leverancier extends Model
 {
-    // Geeft de PDO-verbinding terug die Laravel al heeft opgebouwd
-    private static function pdo(): PDO
+    use HasFactory;
+
+    protected $table = 'Leverancier';
+    protected $primaryKey = 'Id';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'Naam',
+        'ContactPersoon',
+        'LeverancierNummer',
+        'Mobiel',
+        'IsActief',
+        'Opmerking',
+        'DatumAangemaakt',
+        'DatumGewijzigd',
+    ];
+
+    /**
+     * Relatie naar leveringen via ProductPerLeverancier.
+     */
+    public function leveringen(): HasMany
     {
-        return DB::connection()->getPdo();
+        return $this->hasMany(ProductPerLeverancier::class, 'LeverancierId', 'Id');
     }
 
-    // Roept sp_OverzichtLeveranciers aan: alle leveranciers met aantal verschillende producten
-    public static function overzicht(): array
+    /**
+     * Haalt overzicht van leveranciers op inclusief aantal verschillende producten via Stored Procedure (Wireframe-01).
+     * Gesorteerd op AantalVerschillendeProducten DESC.
+     */
+    public static function getLeveranciersOverzicht(): array
     {
-        $statement = self::pdo()->prepare('CALL sp_OverzichtLeveranciers()');
-        $statement->execute();
-        $rijen = $statement->fetchAll(PDO::FETCH_OBJ);
-        $statement->closeCursor(); // nodig na een stored procedure
-
-        return $rijen;
+        return DB::select('CALL spGetLeveranciersOverzicht()');
     }
 
-    // Roept sp_GetLeverancier aan: één leverancier op Id (of null als hij niet bestaat)
-    public static function vindOpId(int $id): ?object
+    /**
+     * Haalt specifieke leverancier op per Id via Stored Procedure.
+     */
+    public static function getLeverancierById(int $leverancierId): ?object
     {
-        $statement = self::pdo()->prepare('CALL sp_GetLeverancier(:id)');
-        $statement->bindValue(':id', $id, PDO::PARAM_INT);
-        $statement->execute();
-        $rij = $statement->fetch(PDO::FETCH_OBJ);
-        $statement->closeCursor();
-
-        return $rij === false ? null : $rij;
+        $result = DB::select('CALL spGetLeverancierById(?)', [$leverancierId]);
+        return !empty($result) ? $result[0] : null;
     }
 
-    // Roept sp_GeleverdeProducten aan: de producten van één leverancier
-    public static function geleverdeProducten(int $id): array
+    /**
+     * Haalt alle geleverde producten van een leverancier op via Stored Procedure (Wireframe-02 & Wireframe-03).
+     * Gesorteerd op Aantal in Magazijn DESC.
+     */
+    public static function getGeleverdeProducten(int $leverancierId): array
     {
-        $statement = self::pdo()->prepare('CALL sp_GeleverdeProducten(:id)');
-        $statement->bindValue(':id', $id, PDO::PARAM_INT);
-        $statement->execute();
-        $rijen = $statement->fetchAll(PDO::FETCH_OBJ);
-        $statement->closeCursor();
-
-        return $rijen;
+        return DB::select('CALL spGetGeleverdeProductenByLeverancierId(?)', [$leverancierId]);
     }
 }
+

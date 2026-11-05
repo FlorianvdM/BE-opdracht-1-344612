@@ -4,54 +4,31 @@
             <div class="bg-white p-6">
 
                 <h1 class="text-2xl font-normal mb-6">
-                    <u>Overzicht Leveranciers</u>
+                    <u>Overzicht leveranciers</u>
                 </h1>
 
-                <!-- class "sorteerbaar" zorgt dat de sorteerknoppen werken -->
-                <table class="sorteerbaar w-full border-collapse border border-black text-left text-base">
+                <table class="w-full border-collapse border border-black text-left">
                     <thead>
                         <tr>
-                            <!-- Elke knop in de kop sorteert zijn eigen kolom -->
-                            <th class="border border-black p-2 font-normal">
-                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="0" data-type="tekst">
-                                    <span>Naam</span> <span class="pijl">⇅</span>
-                                </button>
-                            </th>
-                            <th class="border border-black p-2 font-normal">
-                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="1" data-type="tekst">
-                                    <span>Contactpersoon</span> <span class="pijl">⇅</span>
-                                </button>
-                            </th>
-                            <th class="border border-black p-2 font-normal">
-                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="2" data-type="tekst">
-                                    <span>Leveranciernummer</span> <span class="pijl">⇅</span>
-                                </button>
-                            </th>
-                            <th class="border border-black p-2 font-normal">
-                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="3" data-type="tekst">
-                                    <span>Mobiel</span> <span class="pijl">⇅</span>
-                                </button>
-                            </th>
-                            <!-- Standaard staat deze kolom aflopend gesorteerd (user story) -->
-                            <th class="border border-black p-2 font-normal">
-                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="4" data-type="getal" data-richting="aflopend">
-                                    <span>Aantal verschillende producten</span> <span class="pijl">▼</span>
-                                </button>
-                            </th>
+                            <th class="border border-black p-2 font-normal">Naam</th>
+                            <th class="border border-black p-2 font-normal">Contactpersoon</th>
+                            <th class="border border-black p-2 font-normal">Leveranciernummer</th>
+                            <th class="border border-black p-2 font-normal">Mobiel</th>
+                            <th class="border border-black p-2 font-normal">Aantal verschillende producten</th>
                             <th class="border border-black p-2 text-center font-normal">Toon producten</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Elke leverancier uit de stored procedure krijgt een rij -->
+                        {{-- De stored procedure levert de leveranciers al gesorteerd aan (aflopend) --}}
                         @foreach ($leveranciers as $leverancier)
                             <tr>
                                 <td class="border border-black p-2">{{ $leverancier->Naam }}</td>
                                 <td class="border border-black p-2">{{ $leverancier->ContactPersoon }}</td>
                                 <td class="border border-black p-2">{{ $leverancier->LeverancierNummer }}</td>
                                 <td class="border border-black p-2">{{ $leverancier->Mobiel }}</td>
-                                <td class="border border-black p-2" data-waarde="{{ $leverancier->AantalVerschillendeProducten }}">{{ $leverancier->AantalVerschillendeProducten }}</td>
+                                <td class="border border-black p-2">{{ $leverancier->AantalVerschillendeProducten }}</td>
                                 <td class="border border-black p-2 text-center">
-                                    <!-- Box-icoon: link naar het scherm Geleverde producten -->
+                                    {{-- Box-icoon: link naar het scherm Geleverde producten --}}
                                     <a href="{{ route('leveranciers.producten', $leverancier->Id) }}"
                                        title="Toon producten"
                                        class="inline-block text-blue-600">
@@ -67,13 +44,10 @@
                     </tbody>
                 </table>
 
-                <!-- Home-knop onder de tabel -->
+                {{-- Home-knop onder de tabel --}}
                 <x-terug-knoppen />
 
             </div>
         </div>
     </div>
-
-    <!-- Het script dat de sorteerknoppen laat werken -->
-    @include('leverancier.sorteer-script')
 </x-app-layout>

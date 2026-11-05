@@ -14,8 +14,9 @@ return new class extends Migration
         DB::unprepared('DROP PROCEDURE IF EXISTS sp_GetProductVanLeverancier');
         DB::unprepared('DROP PROCEDURE IF EXISTS sp_NieuweLevering');
 
-        // Haalt de gegevens op voor het formulier "Levering product".
-        // Geeft geen rij terug als deze leverancier dit product niet levert.
+        // Gegevens voor het formulier "Levering product" (Wireframe 04).
+        // EXISTS zorgt dat we alleen een rij krijgen als deze leverancier
+        // dit product ook echt levert. Anders: geen rij.
         DB::unprepared("
             CREATE PROCEDURE sp_GetProductVanLeverancier(
                  IN p_LeverancierId INT UNSIGNED
@@ -24,17 +25,22 @@ return new class extends Migration
             BEGIN
                 SELECT  L.Id AS LeverancierId
                        ,L.Naam AS LeverancierNaam
+                       ,L.ContactPersoon
+                       ,L.Mobiel
                        ,P.Id AS ProductId
                        ,P.Naam AS ProductNaam
                        ,P.IsActief AS ProductIsActief
                        ,M.AantalAanwezig
                 FROM Leverancier AS L
-                INNER JOIN ProductPerLeverancier AS PPL ON PPL.LeverancierId = L.Id
-                INNER JOIN Product AS P ON P.Id = PPL.ProductId
+                INNER JOIN Product AS P ON P.Id = p_ProductId
                 LEFT JOIN Magazijn AS M ON M.ProductId = P.Id
                 WHERE L.Id = p_LeverancierId
-                  AND P.Id = p_ProductId
-                GROUP BY L.Id, L.Naam, P.Id, P.Naam, P.IsActief, M.AantalAanwezig;
+                  AND EXISTS (
+                        SELECT 1
+                        FROM ProductPerLeverancier AS PPL
+                        WHERE PPL.LeverancierId = L.Id
+                          AND PPL.ProductId = P.Id
+                  );
             END
         ");
 
