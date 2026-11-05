@@ -17,7 +17,7 @@ class NieuweLeveringController extends Controller
         abort_if($info === null, 404);
 
         return view('leverancier.levering', [
-            'info'    => $info,
+            'info' => $info,
             'melding' => null,
         ]);
     }
@@ -30,23 +30,23 @@ class NieuweLeveringController extends Controller
 
         // Controleer wat de gebruiker heeft ingevuld
         $gegevens = $request->validate([
-            'aantal'                       => ['required', 'integer', 'min:1'],
+            'aantal' => ['required', 'integer', 'min:1'],
             'datum_eerstvolgende_levering' => ['required', 'date'],
         ], [
-            'aantal.required'                       => 'Vul het aantal producteenheden in.',
-            'aantal.integer'                        => 'Het aantal moet een heel getal zijn.',
-            'aantal.min'                            => 'Het aantal moet minimaal 1 zijn.',
+            'aantal.required' => 'Vul het aantal producteenheden in.',
+            'aantal.integer' => 'Het aantal moet een heel getal zijn.',
+            'aantal.min' => 'Het aantal moet minimaal 1 zijn.',
             'datum_eerstvolgende_levering.required' => 'Vul de datum van de eerstvolgende levering in.',
-            'datum_eerstvolgende_levering.date'     => 'Vul een geldige datum in.',
+            'datum_eerstvolgende_levering.date' => 'Vul een geldige datum in.',
         ]);
 
         // Scenario 02: het product wordt niet meer geproduceerd.
         // Bij deze aanpak controleert de CONTROLLER dit, de stored procedure slaat alleen op.
         if (!$info->ProductIsActief) {
             return view('leverancier.levering', [
-                'info'    => $info,
+                'info' => $info,
                 'melding' => 'Het product ' . $info->ProductNaam . ' van de leverancier '
-                           . $info->LeverancierNaam . ' wordt niet meer geproduceerd',
+                    . $info->LeverancierNaam . ' wordt niet meer geproduceerd',
             ]);
         }
 
