@@ -29,26 +29,26 @@ Route::middleware('auth')->group(function () {
     // Overzicht Magazijn Jamin (Wireframe 1)
     Route::get('/magazijn', [MagazijnController::class, 'index'])->name('magazijn.index');
 
-    // User Story 1: Detailscherm Leveringsinformatie (Wireframe 2)
+    // Detailscherm Leveringsinformatie (Wireframe 2)
     Route::get('/levering/{productId}', [LeveringController::class, 'show'])->name('levering.show');
 
-    // User Story 2: Detailscherm Allergeneninformatie (Wireframe 3)
+    // Detailscherm Allergeneninformatie (Wireframe 3)
     Route::get('/allergeen/{productId}', [AllergeenController::class, 'show'])->name('allergeen.show');
 
-    // Opdracht 2 - User Story 1: Overzicht leveranciers (Wireframe 01)
+    // Opdracht 2 Overzicht leveranciers (Wireframe 01)
     Route::get('/leveranciers', [LeverancierController::class, 'index'])->name('leveranciers.index');
 
-    // Opdracht 2 - User Story 1: Geleverde producten van een leverancier (Wireframe 02 en 03)
+    // Opdracht 2 Geleverde producten van een leverancier (Wireframe 02 en 03)
     Route::get('/leveranciers/{id}/producten', [LeverancierController::class, 'producten'])
         ->whereNumber('id')
         ->name('leveranciers.producten');
 
-    // Opdracht 2 - User Story 2: formulier "Levering product" tonen (Wireframe 04)
+    // Opdracht 2 formulier "Levering product" tonen (Wireframe 04)
     Route::get('/leveranciers/{leverancierId}/producten/{productId}/levering', [NieuweLeveringController::class, 'create'])
         ->whereNumber(['leverancierId', 'productId'])
         ->name('leveranciers.levering.create');
 
-    // Opdracht 2 - User Story 2: nieuwe levering opslaan
+    // Opdracht 2 nieuwe levering opslaan
     Route::post('/leveranciers/{leverancierId}/producten/{productId}/levering', [NieuweLeveringController::class, 'store'])
         ->whereNumber(['leverancierId', 'productId'])
         ->name('leveranciers.levering.store');
