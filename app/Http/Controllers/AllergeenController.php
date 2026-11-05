@@ -2,36 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Allergeen;
+use App\Models\Product;
 
 class AllergeenController extends Controller
 {
     public function show($productId)
     {
-        // Product ophalen
-        $product = DB::table('Product')->where('Id', $productId)->first();
+        $product = Product::find($productId);
 
-        // Allergenen ophalen van dit product
-        $allergenen = DB::table('ProductPerAllergeen')
-            ->join('Allergeen', 'ProductPerAllergeen.AllergeenId', '=', 'Allergeen.Id')
-            ->where('ProductPerAllergeen.ProductId', $productId)
-            ->select('Allergeen.Naam', 'Allergeen.Omschrijving')
-            ->orderBy('Allergeen.Naam', 'asc')
+        $allergenen = Allergeen::whereHas('productAllergenen', fn ($query) => $query->where('ProductId', $productId))
+            ->orderBy('Naam', 'asc')
             ->get();
 
         // Controleren of er allergenen zijn
         $heeftAllergenen = count($allergenen) > 0;
-        $geenAllergenenMelding = "";
+        $geenAllergenenMelding = '';
 
-        if (!$heeftAllergenen) {
-            $geenAllergenenMelding = "In dit product zitten geen stoffen die een allergische reactie kunnen veroorzaken";
+        if (! $heeftAllergenen) {
+            $geenAllergenenMelding = 'In dit product zitten geen stoffen die een allergische reactie kunnen veroorzaken';
         }
 
         return view('allergeen.show', [
             'product' => $product,
             'allergenen' => $allergenen,
             'heeftAllergenen' => $heeftAllergenen,
-            'geenAllergenenMelding' => $geenAllergenenMelding
+            'geenAllergenenMelding' => $geenAllergenenMelding,
         ]);
     }
 }
