@@ -26,24 +26,24 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Overzicht Magazijn Jamin (Wireframe 1)
+    // Overzicht Magazijn Jamin
     Route::get('/magazijn', [MagazijnController::class, 'index'])->name('magazijn.index');
 
-    // Detailscherm Leveringsinformatie (Wireframe 2)
+    // Detailscherm Leveringsinformatie
     Route::get('/levering/{productId}', [LeveringController::class, 'show'])->name('levering.show');
 
-    // Detailscherm Allergeneninformatie (Wireframe 3)
+    // Detailscherm Allergeneninformatie
     Route::get('/allergeen/{productId}', [AllergeenController::class, 'show'])->name('allergeen.show');
 
-    // Opdracht 2 Overzicht leveranciers (Wireframe 01)
+    // Opdracht 2 Overzicht leveranciers
     Route::get('/leveranciers', [LeverancierController::class, 'index'])->name('leveranciers.index');
 
-    // Opdracht 2 Geleverde producten van een leverancier (Wireframe 02 en 03)
+    // Opdracht 2 Geleverde producten van een leverancier
     Route::get('/leveranciers/{id}/producten', [LeverancierController::class, 'producten'])
         ->whereNumber('id')
         ->name('leveranciers.producten');
 
-    // Opdracht 2 formulier "Levering product" tonen (Wireframe 04)
+    // Opdracht 2 formulier "Levering product" tonen
     Route::get('/leveranciers/{leverancierId}/producten/{productId}/levering', [NieuweLeveringController::class, 'create'])
         ->whereNumber(['leverancierId', 'productId'])
         ->name('leveranciers.levering.create');
