@@ -27,34 +27,33 @@
 
                 {{-- Bij een melding staat het formulier uit; de ingevulde waarden blijven zichtbaar --}}
                 <form method="POST"
-                      action="{{ route('leveranciers.levering.store', [$info->LeverancierId, $info->ProductId]) }}"
-                      class="max-w-md space-y-4">
+                    action="{{ route('leveranciers.levering.store', [$info->LeverancierId, $info->ProductId]) }}"
+                    class="max-w-md space-y-4">
                     @csrf
 
                     <div>
                         <label for="aantal" class="block mb-1">Aantal producteenheden</label>
                         <input type="number" id="aantal" name="aantal" min="1"
-                               value="{{ old('aantal', request('aantal')) }}"
-                               @disabled($melding)
-                               class="w-full border border-black p-2 disabled:bg-gray-100">
+                            value="{{ old('aantal', request('aantal')) }}" @disabled($melding)
+                            class="w-full border border-black p-2 disabled:bg-gray-100">
                         @error('aantal')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="datum_eerstvolgende_levering" class="block mb-1">Datum eerstvolgende levering</label>
+                        <label for="datum_eerstvolgende_levering" class="block mb-1">Datum eerstvolgende
+                            levering</label>
                         <input type="date" id="datum_eerstvolgende_levering" name="datum_eerstvolgende_levering"
-                               value="{{ old('datum_eerstvolgende_levering', request('datum_eerstvolgende_levering')) }}"
-                               @disabled($melding)
-                               class="w-full border border-black p-2 disabled:bg-gray-100">
+                            value="{{ old('datum_eerstvolgende_levering', request('datum_eerstvolgende_levering')) }}"
+                            @disabled($melding) class="w-full border border-black p-2 disabled:bg-gray-100">
                         @error('datum_eerstvolgende_levering')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <button type="submit" @disabled($melding)
-                            class="border border-black px-6 py-2 hover:bg-gray-100 disabled:opacity-50">
+                        class="border border-black px-6 py-2 hover:bg-gray-100 disabled:opacity-50">
                         Sla op
                     </button>
                 </form>
