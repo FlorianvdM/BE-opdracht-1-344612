@@ -18,10 +18,14 @@
                             Overzicht Magazijn Jamin
                         </a>
 
-                        <!-- NIEUW (opdracht 2): link naar het overzicht van leveranciers -->
-                        <!-- url() zodat de pagina niet crasht zolang de route nog niet bestaat -->
-                        <a href="{{ url('/leveranciers') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+                        <!-- Link uit opdracht 2: overzicht van leveranciers -->
+                        <a href="{{ route('leveranciers.index') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
                             Overzicht Leveranciers
+                        </a>
+
+                        <!-- NIEUW (opdracht 3, Wireframe-01): link naar Wijzigen Leveranciers -->
+                        <a href="{{ route('leveranciers.wijzigen.index') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+                            Wijzigen Leveranciers
                         </a>
                     </div>
                 </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\LeveringController;
 use App\Http\Controllers\MagazijnController;
 use App\Http\Controllers\NieuweLeveringController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WijzigLeverancierController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -52,6 +53,25 @@ Route::middleware('auth')->group(function () {
     Route::post('/leveranciers/{leverancierId}/producten/{productId}/levering', [NieuweLeveringController::class, 'store'])
         ->whereNumber(['leverancierId', 'productId'])
         ->name('leveranciers.levering.store');
+
+    // Opdracht 3 Overzicht leveranciers met pagination (Wireframe-02)
+    Route::get('/wijzigen-leveranciers', [WijzigLeverancierController::class, 'index'])
+        ->name('leveranciers.wijzigen.index');
+
+    // Opdracht 3 Leverancier Details (Wireframe-03)
+    Route::get('/wijzigen-leveranciers/{id}', [WijzigLeverancierController::class, 'show'])
+        ->whereNumber('id')
+        ->name('leveranciers.wijzigen.show');
+
+    // Opdracht 3 formulier Wijzig Leveranciergegevens (Wireframe-04)
+    Route::get('/wijzigen-leveranciers/{id}/wijzig', [WijzigLeverancierController::class, 'edit'])
+        ->whereNumber('id')
+        ->name('leveranciers.wijzigen.edit');
+
+    // Opdracht 3 wijzigingen opslaan (knop Sla op)
+    Route::put('/wijzigen-leveranciers/{id}', [WijzigLeverancierController::class, 'update'])
+        ->whereNumber('id')
+        ->name('leveranciers.wijzigen.update');
 });
 
 require __DIR__.'/auth.php';
