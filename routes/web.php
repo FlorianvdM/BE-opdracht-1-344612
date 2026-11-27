@@ -5,6 +5,7 @@ use App\Http\Controllers\LeverancierController;
 use App\Http\Controllers\LeveringController;
 use App\Http\Controllers\MagazijnController;
 use App\Http\Controllers\NieuweLeveringController;
+use App\Http\Controllers\OverzichtAllergenenController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WijzigLeverancierController;
 use Illuminate\Support\Facades\Auth;
@@ -72,6 +73,15 @@ Route::middleware('auth')->group(function () {
     Route::put('/wijzigen-leveranciers/{id}', [WijzigLeverancierController::class, 'update'])
         ->whereNumber('id')
         ->name('leveranciers.wijzigen.update');
+
+    // Opdracht 4 Overzicht Allergenen met keuzelijst en pagination (Wireframe-02)
+    Route::get('/overzicht-allergenen', [OverzichtAllergenenController::class, 'index'])
+        ->name('allergenen.index');
+
+    // Opdracht 4 Overzicht leverancier gegevens van een product (Wireframe-03 en 04)
+    Route::get('/overzicht-allergenen/{productId}/leverancier', [OverzichtAllergenenController::class, 'leverancier'])
+        ->whereNumber('productId')
+        ->name('allergenen.leverancier');
 });
 
 require __DIR__.'/auth.php';
