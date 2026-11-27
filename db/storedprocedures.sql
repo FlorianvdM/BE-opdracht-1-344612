@@ -54,7 +54,7 @@ BEGIN
            ,C.Postcode
            ,C.Stad
     FROM Leverancier AS L
-    INNER JOIN Contact AS C ON C.Id = L.ContactId
+        LEFT JOIN Contact AS C ON C.Id = L.ContactId  -- LEFT JOIN: ook leveranciers zonder adres
     WHERE L.Id = p_LeverancierId;
 END $$
 
