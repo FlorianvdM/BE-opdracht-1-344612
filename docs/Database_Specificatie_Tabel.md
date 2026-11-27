@@ -1,6 +1,6 @@
 # Database Specificatie Tabel - Magazijn Jamin
 
-**Opdracht:** BE-opdracht 02 (Realiseren userstories)  
+**Opdracht:** BE-opdracht 04 (User Stories en Testen) – bijgewerkt na opdracht 03 en 04  
 **Auteur:** MeulenF  
 **Klas:** IO-SD-2509AB  
 **Database:** `Jamin`  
@@ -33,7 +33,29 @@ Beschrijving: Bevat de contact- en identificatiegegevens van leveranciers.
 | `Naam` | VARCHAR | 100 | Nee | - | - | Naam van het leveranciersbedrijf |
 | `ContactPersoon` | VARCHAR | 100 | Nee | - | - | Naam van de vaste contactpersoon |
 | `LeverancierNummer` | VARCHAR | 20 | Nee | - | - | Uniek nummer van de leverancier (bijv. L1029384719) |
-| `Mobiel` | VARCHAR | 20 | Nee | - | - | Mobiel telefoonnummer contactpersoon |
+| `Mobiel` | VARCHAR | 20 | Nee | UNIQUE | - | Mobiel telefoonnummer contactpersoon (twee leveranciers mogen niet hetzelfde nummer hebben) |
+| `ContactId` | INT UNSIGNED | 10 | Ja | FK naar `Contact(Id)` | NULL | Adres van de leverancier. NULL = er is geen adres bekend (bijv. Hom Ken Food) |
+| `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
+| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
+| `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
+
+**Constraints:**
+- `UQ_Leverancier_Mobiel`: het veld `Mobiel` moet uniek zijn.
+- `FK_Leverancier_ContactId`: `ContactId` verwijst naar `Contact(Id)` met `ON DELETE CASCADE ON UPDATE CASCADE`.
+
+---
+
+### 1.3 Tabel: `Contact`
+Beschrijving: Bevat de adresgegevens van een leverancier (nieuw in opdracht 03).
+
+| Veldnaam | Datatype | Lengte / Precisie | Nullable | Sleutel | Standaardwaarde | Beschrijving |
+|---|---|---|---|---|---|---|
+| `Id` | INT UNSIGNED | 10 | Nee | PK (Auto Increment) | - | Unieke identifier van het contact |
+| `Straat` | VARCHAR | 100 | Nee | - | - | Straatnaam |
+| `Huisnummer` | VARCHAR | 10 | Nee | - | - | Huisnummer (tekst, zodat bijv. 12a ook kan) |
+| `Postcode` | VARCHAR | 7 | Nee | - | - | Postcode |
+| `Stad` | VARCHAR | 100 | Nee | - | - | Plaatsnaam |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
 | `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
@@ -41,7 +63,7 @@ Beschrijving: Bevat de contact- en identificatiegegevens van leveranciers.
 
 ---
 
-### 1.3 Tabel: `Allergeen`
+### 1.4 Tabel: `Allergeen`
 Beschrijving: Bevat de lijst met bekende allergenen die in snoepgoed kunnen voorkomen.
 
 | Veldnaam | Datatype | Lengte / Precisie | Nullable | Sleutel | Standaardwaarde | Beschrijving |
@@ -124,11 +146,12 @@ Beschrijving: Registreert leveringen van producten door leveranciers inclusief v
 |---|---|---|
 | `Product` en `Magazijn` | 1 op 1 | Elk product heeft één voorraadregel in het magazijn |
 | `Product` en `Allergeen` | veel op veel | Via de koppeltabel `ProductPerAllergeen` |
+| `Leverancier` en `Contact` | veel op 1 (optioneel) | Een leverancier heeft nul of één adres in `Contact`. Is `ContactId` NULL, dan is er geen adres bekend |
 | `Product` en `Leverancier` | veel op veel | Via de koppeltabel `ProductPerLeverancier`, met per levering een datum en aantal |
 
 ---
 
-## 4. Stored procedures (opdracht 2)
+## 4. Stored procedures
 
 Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedures. Ze worden aangeroepen met PDO vanuit de models `Leverancier` en `Levering`. De procedures staan in de migrations `create_stored_procedures_leverancier` en `create_stored_procedures_levering`.
 
@@ -138,14 +161,35 @@ Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedure
 | `sp_GetLeverancier` | `p_LeverancierId` | Haalt de gegevens van één leverancier op | `Leverancier` |
 | `sp_GeleverdeProducten` | `p_LeverancierId` | Verschillende producten van een leverancier met aantal in het magazijn en datum van de laatste levering, aflopend gesorteerd op aantal in het magazijn (User story 1, scenario 01 en 02) | `ProductPerLeverancier`, `Product`, `Magazijn` |
 | `sp_GetProductVanLeverancier` | `p_LeverancierId`, `p_ProductId` | Haalt leverancier- en productgegevens op voor het formulier "Levering product" | `Leverancier`, `ProductPerLeverancier`, `Product`, `Magazijn` |
+| `sp_LeveranciersPaginated` | `p_Limit`, `p_Offset` | Opdracht 03: één pagina met leveranciers (max 4) | `Leverancier` |
+| `sp_TelLeveranciers` | geen | Opdracht 03: telt de actieve leveranciers voor de pagination | `Leverancier` |
+| `sp_LeverancierDetails` | `p_LeverancierId` | Opdracht 03: één leverancier met adres (LEFT JOIN, dus ook zonder adres) | `Leverancier`, `Contact` |
+| `sp_WijzigLeverancier` | `p_LeverancierId` + 8 velden | Opdracht 03: wijzigt leverancier en adres in één transactie | `Leverancier`, `Contact` |
+| `sp_GetAllergenen` | geen | Opdracht 04: alle actieve allergenen voor de keuzelijst (A-Z) | `Allergeen` |
+| `sp_GetProductenMetAllergenen` | `p_AllergeenId` (NULL = alle), `p_Limit`, `p_Offset` | Opdracht 04: producten met allergenen, gesorteerd op productnaam (A-Z), max 4 per pagina | `ProductPerAllergeen`, `Product`, `Allergeen`, `Magazijn` |
+| `sp_TelProductenMetAllergenen` | `p_AllergeenId` | Opdracht 04: telt de regels van het overzicht voor de pagination | `ProductPerAllergeen`, `Product`, `Allergeen` |
+| `sp_GetLeverancierVanProduct` | `p_ProductId` | Opdracht 04: leverancier van een product met adres (LEFT JOIN op `Contact`) | `ProductPerLeverancier`, `Product`, `Leverancier`, `Contact` |
 | `sp_NieuweLevering` | `p_LeverancierId`, `p_ProductId`, `p_Aantal`, `p_DatumEerstVolgendeLevering` | Controleert of het product actief is. Zo ja: slaat de levering op en verhoogt de voorraad in één transactie (User story 2, scenario 01). Zo nee: slaat niets op en geeft `Gelukt = 0` terug (User story 2, scenario 02) | `Product`, `ProductPerLeverancier`, `Magazijn` |
 
 ---
 
-## 5. Wijzigingen ten opzichte van opdracht 1
+## 5. Wijzigingen per opdracht
+
+**Opdracht 02**
+
 
 - Het veld `Opmerking` is van `VARCHAR(250)` naar `VARCHAR(255)` gewijzigd, zoals de opdracht vraagt.
 - Er is een zesde leverancier toegevoegd: **Quality Street** (nog geen leveringen, nodig voor user story 1, scenario 02).
 - Het product **Winegums** staat op `IsActief = 0` (nodig voor user story 2, scenario 02).
 - De leverdata in `ProductPerLeverancier` staan in november 2024, zoals in de opdracht.
 - Alle tabellen gebruiken de opslagmethode InnoDB, zodat de Foreign Keys werken.
+
+**Opdracht 03**
+- Nieuwe tabel `Contact` met de adressen van de leveranciers.
+- `Leverancier` heeft een `ContactId` (FK) en `Mobiel` is uniek.
+
+**Opdracht 04**
+- Product 14 **Drop ninja's** toegevoegd, met het allergeen Soja (`ProductPerAllergeen` rij 13).
+- Leverancier 7 **Hom Ken Food** toegevoegd zonder adres, dus `ContactId` mag nu NULL zijn.
+- `ProductPerLeverancier` rij 18: Hom Ken Food levert Drop ninja's.
+- In de stored procedures wordt `IsActief` gebruikt: alleen actieve producten, allergenen en koppelingen komen in het overzicht.
