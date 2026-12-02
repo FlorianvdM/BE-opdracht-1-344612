@@ -71,6 +71,12 @@
                     </tbody>
                 </table>
 
+                {{-- Pagination: max 4 producten per pagina (niet tonen als er geen producten zijn) --}}
+                @if (!empty($producten))
+                    <x-pagination :pagina="$pagina" :aantal-paginas="$aantalPaginas" route="leveranciers.producten"
+                        :parameters="['id' => $leverancier->Id]" />
+                @endif
+
                 {{-- Knoppen Terug (naar het overzicht) en Home --}}
                 <x-terug-knoppen :terug="route('leveranciers.index')" />
 

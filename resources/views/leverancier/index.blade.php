@@ -19,7 +19,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- De stored procedure levert de leveranciers al gesorteerd aan (aflopend) --}}
+                        {{-- De stored procedure levert max 4 leveranciers, al gesorteerd (aflopend) --}}
                         @foreach ($leveranciers as $leverancier)
                             <tr>
                                 <td class="border border-black p-2">{{ $leverancier->Naam }}</td>
@@ -42,6 +42,9 @@
                         @endforeach
                     </tbody>
                 </table>
+
+                {{-- Pagination: max 4 leveranciers per pagina --}}
+                <x-pagination :pagina="$pagina" :aantal-paginas="$aantalPaginas" route="leveranciers.index" />
 
                 {{-- Home-knop onder de tabel --}}
                 <x-terug-knoppen />
