@@ -90,6 +90,7 @@ CREATE TABLE Allergeen
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		CREATE TABLE Leverancier gemaakt (Stamtabel)	 
 -- 02         19-11-2026     FlorianvdM		ContactId met FK naar Contact en UNIQUE op Mobiel toegevoegd
+-- 03         27-11-2026     FlorianvdM		ContactId mag NULL zijn (opdracht 4, leverancier zonder adres)
 **********************************************************************************/ 
 CREATE TABLE Leverancier 
 (
@@ -98,7 +99,7 @@ CREATE TABLE Leverancier
     ,ContactPersoon      VARCHAR(100) NOT NULL
     ,LeverancierNummer   VARCHAR(20) NOT NULL
     ,Mobiel              VARCHAR(20) NOT NULL
-    ,ContactId           INT UNSIGNED NOT NULL
+    ,ContactId           INT UNSIGNED NULL DEFAULT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
     ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
@@ -185,11 +186,12 @@ CREATE TABLE ProductPerLeverancier
 
 -- Step : 04.1
 /*********************************************************************************
--- Doel : Voeg 13 rijen toe met INSERT aan tabel Product
+-- Doel : Voeg 14 rijen toe met INSERT aan tabel Product
 -- *******************************************************************************
 -- Versie     Datum          Auteur			Omschrijving
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		13 rijen gevoegd met insert aan tabel Product 
+-- 02         27-11-2026     FlorianvdM		Product 14 Drop ninja's toegevoegd (opdracht 4)
 **********************************************************************************/ 
 INSERT INTO Product
 (
@@ -213,7 +215,8 @@ VALUES (1, 'Mintnopjes', '8719587231278', 1, NULL, NOW(6), NOW(6))
       ,(10, 'Winegums', '8719587327527', 0, NULL, NOW(6), NOW(6))
       ,(11, 'Drop Munten', '8719587322345', 1, NULL, NOW(6), NOW(6))
       ,(12, 'Kruis Drop', '8719587322265', 1, NULL, NOW(6), NOW(6))
-      ,(13, 'Zoute Ruitjes', '8719587323256', 1, NULL, NOW(6), NOW(6));
+      ,(13, 'Zoute Ruitjes', '8719587323256', 1, NULL, NOW(6), NOW(6))
+      ,(14, 'Drop ninja''s', '8719587323277', 1, NULL, NOW(6), NOW(6));
 
 
 -- Step : 04.2
@@ -246,12 +249,13 @@ VALUES (1, 'Van Gilslaan', '34', '1045CB', 'Hilvarenbeek', 1, NULL, NOW(6), NOW(
 
 -- Step : 04.3
 /*********************************************************************************
--- Doel : Voeg 6 rijen toe met INSERT aan tabel Leverancier
+-- Doel : Voeg 7 rijen toe met INSERT aan tabel Leverancier
 -- *******************************************************************************
 -- Versie     Datum          Auteur			Omschrijving
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		6 rijen gevoegd met insert aan tabel Leverancier 
 -- 02         19-11-2026     FlorianvdM		ContactId toegevoegd aan elke leverancier
+-- 03         27-11-2026     FlorianvdM		Leverancier 7 Hom Ken Food toegevoegd, zonder contact (NULL)
 **********************************************************************************/ 
 INSERT INTO Leverancier
 (
@@ -271,7 +275,8 @@ VALUES (1, 'Venco', 'Bert van Linge', 'L1029384719', '06-28493827', 1, 1, NULL, 
       ,(3, 'Haribo', 'Sven Stalman', 'L1029324748', '06-24383291', 3, 1, NULL, NOW(6), NOW(6))
       ,(4, 'Basset', 'Joyce Stelterberg', 'L1023845773', '06-48293823', 4, 1, NULL, NOW(6), NOW(6))
       ,(5, 'De Bron', 'Remco Veenstra', 'L1023857736', '06-34291234', 5, 1, NULL, NOW(6), NOW(6))
-      ,(6, 'Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6, 1, NULL, NOW(6), NOW(6));
+      ,(6, 'Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6, 1, NULL, NOW(6), NOW(6))
+      ,(7, 'Hom Ken Food', 'Hom Ken', 'L1029234599', '06-23458477', NULL, 1, NULL, NOW(6), NOW(6));
 
 
 -- Step : 04.4
@@ -335,11 +340,12 @@ VALUES (1, 1, 5.0, 453, 1, NULL, NOW(6), NOW(6))
 
 -- Step : 04.6
 /*********************************************************************************
--- Doel : Voeg 12 rijen toe met INSERT aan koppeltabel ProductPerAllergeen
+-- Doel : Voeg 13 rijen toe met INSERT aan koppeltabel ProductPerAllergeen
 -- *******************************************************************************
 -- Versie     Datum          Auteur			Omschrijving
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		12 rijen gevoegd met insert aan tabel ProductPerAllergeen 
+-- 02         27-11-2026     FlorianvdM		Rij 13 toegevoegd: Drop ninja's bevat soja
 **********************************************************************************/ 
 INSERT INTO ProductPerAllergeen
 (
@@ -362,16 +368,18 @@ VALUES (1, 1, 2, 1, NULL, NOW(6), NOW(6))
       ,(9, 12, 4, 1, NULL, NOW(6), NOW(6))
       ,(10, 13, 1, 1, NULL, NOW(6), NOW(6))
       ,(11, 13, 4, 1, NULL, NOW(6), NOW(6))
-      ,(12, 13, 5, 1, NULL, NOW(6), NOW(6));
+      ,(12, 13, 5, 1, NULL, NOW(6), NOW(6))
+      ,(13, 14, 5, 1, NULL, NOW(6), NOW(6));
 
 
 -- Step : 04.7
 /*********************************************************************************
--- Doel : Voeg 17 rijen toe met INSERT aan koppeltabel ProductPerLeverancier
+-- Doel : Voeg 18 rijen toe met INSERT aan koppeltabel ProductPerLeverancier
 -- *******************************************************************************
 -- Versie     Datum          Auteur			Omschrijving
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		17 rijen gevoegd met insert aan tabel ProductPerLeverancier 
+-- 02         27-11-2026     FlorianvdM		Rij 18 toegevoegd: Hom Ken Food levert Drop ninja's
 **********************************************************************************/ 
 INSERT INTO ProductPerLeverancier
 (
@@ -402,4 +410,5 @@ VALUES (1, 1, 1, '2024-11-09', 23, '2024-11-16', 1, NULL, NOW(6), NOW(6))
       ,(14, 5, 11, '2024-11-10', 47, '2024-11-17', 1, NULL, NOW(6), NOW(6))
       ,(15, 5, 11, '2024-11-19', 60, '2024-11-26', 1, NULL, NOW(6), NOW(6))
       ,(16, 5, 12, '2024-11-11', 45, NULL, 1, NULL, NOW(6), NOW(6))
-      ,(17, 5, 13, '2024-11-12', 23, NULL, 1, NULL, NOW(6), NOW(6));
+      ,(17, 5, 13, '2024-11-12', 23, NULL, 1, NULL, NOW(6), NOW(6))
+      ,(18, 7, 14, '2024-11-14', 20, NULL, 1, NULL, NOW(6), NOW(6));

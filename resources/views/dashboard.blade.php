@@ -27,6 +27,11 @@
                         <a href="{{ route('leveranciers.wijzigen.index') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
                             Wijzigen Leveranciers
                         </a>
+
+                        <!-- NIEUW (opdracht 4, Wireframe-01): link naar Overzicht Allergenen -->
+                        <a href="{{ route('allergenen.index') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+                            Overzicht Allergenen
+                        </a>
                     </div>
                 </div>
             </div>
