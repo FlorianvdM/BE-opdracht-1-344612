@@ -60,5 +60,40 @@ class Leverancier extends Model
     {
         return DB::select('CALL spGetGeleverdeProductenByLeverancierId(?)', [$leverancierId]);
     }
-}
 
+    /**
+     * Pagination (opdracht 4): één pagina van het overzicht leveranciers.
+     */
+    public static function getLeveranciersOverzichtPaginated(int $limit, int $offset): array
+    {
+        return DB::select('CALL sp_OverzichtLeveranciersPaginated(?, ?)', [$limit, $offset]);
+    }
+
+    /**
+     * Pagination (opdracht 4): totaal aantal actieve leveranciers.
+     */
+    public static function telLeveranciers(): int
+    {
+        $resultaat = DB::select('CALL sp_TelLeveranciers()');
+
+        return (int) ($resultaat[0]->Totaal ?? 0);
+    }
+
+    /**
+     * Pagination (opdracht 4): één pagina met geleverde producten van een leverancier.
+     */
+    public static function getGeleverdeProductenPaginated(int $leverancierId, int $limit, int $offset): array
+    {
+        return DB::select('CALL sp_GeleverdeProductenPaginated(?, ?, ?)', [$leverancierId, $limit, $offset]);
+    }
+
+    /**
+     * Pagination (opdracht 4): aantal verschillende producten van een leverancier.
+     */
+    public static function telGeleverdeProducten(int $leverancierId): int
+    {
+        $resultaat = DB::select('CALL sp_TelGeleverdeProducten(?)', [$leverancierId]);
+
+        return (int) ($resultaat[0]->Totaal ?? 0);
+    }
+}
