@@ -10,19 +10,30 @@ class MagazijnJaminTest extends TestCase
 {
     /**
      * Test 1: Scherm Overzicht Magazijn Jamin toont alleen actieve producten gesorteerd op Barcode.
+     * Door de pagination staan er max 4 producten op een pagina.
      */
     public function test_overzicht_magazijn_wordt_getoond(): void
     {
         $user = User::first() ?? User::factory()->create();
 
+        // Pagina 1: de eerste 4 producten op barcode
         $response = $this->actingAs($user)->get(route('magazijn.index'));
 
         $response->assertStatus(200);
         $response->assertSee('Overzicht Magazijn Jamin');
         $response->assertSee('Mintnopjes');
+        $response->assertDontSee('Zoute Ruitjes');
+
+        // Pagina 2: Zoute Ruitjes staat hier (product 5 t/m 8 op barcode)
+        $response = $this->actingAs($user)->get(route('magazijn.index', ['pagina' => 2]));
+
+        $response->assertStatus(200);
         $response->assertSee('Zoute Ruitjes');
-        // Winegums is niet meer actief (IsActief = 0), dus staat niet in het overzicht
-        $response->assertDontSee('Winegums');
+
+        // Winegums is niet meer actief (IsActief = 0), dus staat op geen enkele pagina
+        for ($pagina = 1; $pagina <= 4; $pagina++) {
+            $this->actingAs($user)->get(route('magazijn.index', ['pagina' => $pagina]))->assertDontSee('Winegums');
+        }
     }
 
     /**

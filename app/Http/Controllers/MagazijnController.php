@@ -2,28 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Magazijn;
+use Illuminate\Http\Request;
 
 class MagazijnController extends Controller
 {
-    public function index()
+    // Overzicht Magazijn Jamin, met pagination (max 4 producten per pagina)
+    public function index(Request $request)
     {
-        // Haal alle producten op met de magazijn voorraad
-        $producten = DB::table('Product')
-            ->leftJoin('Magazijn', 'Product.Id', '=', 'Magazijn.ProductId')
-            ->select(
-                'Product.Id',
-                'Product.Naam',
-                'Product.Barcode',
-                'Magazijn.VerpakkingsEenheid',
-                'Magazijn.AantalAanwezig'
-            )
-            ->where('Product.IsActief', 1)
-            ->orderBy('Product.Barcode', 'asc')
-            ->get();
+        // Eerst tellen, dan weten we hoeveel pagina's er zijn
+        $totaal = Magazijn::telProducten();
+        [$pagina, $aantalPaginas, $offset] = $this->berekenPaginering($request, $totaal);
+
+        // De stored procedure geeft alleen de producten van deze pagina terug
+        $producten = Magazijn::getOverzicht(self::RECORDS_PER_PAGINA, $offset);
 
         return view('magazijn.index', [
-            'producten' => $producten
+            'producten'     => $producten,
+            'pagina'        => $pagina,
+            'aantalPaginas' => $aantalPaginas,
         ]);
     }
 }

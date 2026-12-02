@@ -60,6 +60,9 @@
                     </tbody>
                 </table>
 
+                <!-- Pagination: max 4 producten per pagina (de sorteerknoppen sorteren alleen de producten op deze pagina) -->
+                <x-pagination :pagina="$pagina" :aantal-paginas="$aantalPaginas" route="magazijn.index" />
+
                 <!-- Home-knop onder de tabel -->
                 <x-terug-knoppen />
 
