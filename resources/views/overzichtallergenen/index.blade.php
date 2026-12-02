@@ -30,13 +30,31 @@
                     <p class="mb-4 text-red-700">{{ $errors->first() }}</p>
                 @endif
 
-                <table class="w-full border-collapse border border-black text-left">
+                {{-- class "sorteerbaar" zorgt dat de sorteerknoppen werken (sorteert de regels op deze pagina) --}}
+                <table class="sorteerbaar w-full border-collapse border border-black text-left">
                     <thead>
                         <tr>
-                            <th class="border border-black p-2 font-normal">Naam Product</th>
-                            <th class="border border-black p-2 font-normal">Naam Allergeen</th>
-                            <th class="border border-black p-2 font-normal">Omschrijving</th>
-                            <th class="border border-black p-2 font-normal">Aantal Aanwezig</th>
+                            {{-- Standaard oplopend op naam product, zo levert de stored procedure het aan --}}
+                            <th class="border border-black p-2 font-normal">
+                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="0" data-type="tekst" data-richting="oplopend">
+                                    <span>Naam Product</span> <span class="pijl">▲</span>
+                                </button>
+                            </th>
+                            <th class="border border-black p-2 font-normal">
+                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="1" data-type="tekst">
+                                    <span>Naam Allergeen</span> <span class="pijl">⇅</span>
+                                </button>
+                            </th>
+                            <th class="border border-black p-2 font-normal">
+                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="2" data-type="tekst">
+                                    <span>Omschrijving</span> <span class="pijl">⇅</span>
+                                </button>
+                            </th>
+                            <th class="border border-black p-2 font-normal">
+                                <button type="button" class="sorteer-knop flex w-full items-center justify-between gap-2 hover:underline" data-kolom="3" data-type="getal">
+                                    <span>Aantal Aanwezig</span> <span class="pijl">⇅</span>
+                                </button>
+                            </th>
                             <th class="border border-black p-2 text-center font-normal">Info</th>
                         </tr>
                     </thead>
@@ -48,7 +66,8 @@
                                 <td class="border border-black p-2">{{ $product->AllergeenNaam }}</td>
                                 <td class="border border-black p-2">{{ $product->Omschrijving }}</td>
                                 {{-- Ligt het product niet in het magazijn, dan is het aantal onbekend --}}
-                                <td class="border border-black p-2">{{ $product->AantalAanwezig ?? 'Onbekend' }}</td>
+                                {{-- data-waarde is het echte getal, zodat "Onbekend" goed meesorteert (telt als laagste) --}}
+                                <td class="border border-black p-2" data-waarde="{{ $product->AantalAanwezig }}">{{ $product->AantalAanwezig ?? 'Onbekend' }}</td>
                                 <td class="border border-black p-2 text-center">
                                     {{-- Vraagteken: link naar de gegevens van de leverancier --}}
                                     <a href="{{ route('allergenen.leverancier', $product->ProductId) }}"
@@ -88,4 +107,7 @@
             </div>
         </div>
     </div>
+
+    {{-- Hetzelfde script als bij Overzicht Magazijn laat de sorteerknoppen werken --}}
+    @include('leverancier.sorteer-script')
 </x-app-layout>
