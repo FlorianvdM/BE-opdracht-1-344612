@@ -153,7 +153,7 @@ Beschrijving: Registreert leveringen van producten door leveranciers inclusief v
 
 ## 4. Stored procedures
 
-Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedures. Ze worden aangeroepen met PDO vanuit de models `Leverancier` en `Levering`. De procedures staan in de migrations `create_stored_procedures_leverancier` en `create_stored_procedures_levering`.
+Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedures. Ze worden aangeroepen met PDO vanuit de models. De procedures staan in de migrations van opdracht 1 t/m 4 (`create_stored_procedures_...`) en in de scripts `db/storedprocedures.sql` en `db/storedprocedures_pagination.sql`.
 
 | Procedure | Parameters | Doel | Gebruikte tabellen |
 |---|---|---|---|
@@ -169,6 +169,11 @@ Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedure
 | `sp_GetProductenMetAllergenen` | `p_AllergeenId` (NULL = alle), `p_Limit`, `p_Offset` | Opdracht 04: producten met allergenen, gesorteerd op productnaam (A-Z), max 4 per pagina | `ProductPerAllergeen`, `Product`, `Allergeen`, `Magazijn` |
 | `sp_TelProductenMetAllergenen` | `p_AllergeenId` | Opdracht 04: telt de regels van het overzicht voor de pagination | `ProductPerAllergeen`, `Product`, `Allergeen` |
 | `sp_GetLeverancierVanProduct` | `p_ProductId` | Opdracht 04: leverancier van een product met adres (LEFT JOIN op `Contact`) | `ProductPerLeverancier`, `Product`, `Leverancier`, `Contact` |
+| `sp_MagazijnPaginated` | `p_Limit`, `p_Offset` | Opdracht 04 (pagination): één pagina van Overzicht Magazijn Jamin, gesorteerd op barcode (max 4) | `Product`, `Magazijn` |
+| `sp_TelMagazijn` | geen | Opdracht 04 (pagination): telt de actieve producten | `Product` |
+| `sp_OverzichtLeveranciersPaginated` | `p_Limit`, `p_Offset` | Opdracht 04 (pagination): één pagina van Overzicht leveranciers met het aantal verschillende producten (max 4) | `Leverancier`, `ProductPerLeverancier` |
+| `sp_GeleverdeProductenPaginated` | `p_LeverancierId`, `p_Limit`, `p_Offset` | Opdracht 04 (pagination): één pagina met geleverde producten van een leverancier (max 4) | `ProductPerLeverancier`, `Product`, `Magazijn` |
+| `sp_TelGeleverdeProducten` | `p_LeverancierId` | Opdracht 04 (pagination): telt de verschillende producten van een leverancier | `ProductPerLeverancier` |
 | `sp_NieuweLevering` | `p_LeverancierId`, `p_ProductId`, `p_Aantal`, `p_DatumEerstVolgendeLevering` | Controleert of het product actief is. Zo ja: slaat de levering op en verhoogt de voorraad in één transactie (User story 2, scenario 01). Zo nee: slaat niets op en geeft `Gelukt = 0` terug (User story 2, scenario 02) | `Product`, `ProductPerLeverancier`, `Magazijn` |
 
 ---
@@ -193,3 +198,4 @@ Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedure
 - Leverancier 7 **Hom Ken Food** toegevoegd zonder adres, dus `ContactId` mag nu NULL zijn.
 - `ProductPerLeverancier` rij 18: Hom Ken Food levert Drop ninja's.
 - In de stored procedures wordt `IsActief` gebruikt: alleen actieve producten, allergenen en koppelingen komen in het overzicht.
+- Pagination (max 4 per pagina) toegevoegd aan Overzicht Magazijn Jamin, Overzicht leveranciers en Geleverde producten, met 5 nieuwe stored procedures.
