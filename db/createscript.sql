@@ -5,6 +5,7 @@
 -- Versie     Datum          Auteur			Omschrijving
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		Database Jamin is aangemaakt + gebruiken (DROP, CREATE, USE)   	 
+-- 02         11-12-2026     FlorianvdM		Opdracht 4: Opmerking in alle tabellen VARCHAR(250), leverdata april 2023
 *********************************************************************************/ 
 
 DROP DATABASE IF EXISTS Jamin;
@@ -30,7 +31,7 @@ CREATE TABLE Product
     ,Naam                VARCHAR(100) NOT NULL
     ,Barcode             VARCHAR(20) NOT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
-    ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking           VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 );
@@ -52,7 +53,7 @@ CREATE TABLE Contact
     ,Postcode            VARCHAR(7) NOT NULL
     ,Stad                VARCHAR(100) NOT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
-    ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking           VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 );
@@ -72,7 +73,7 @@ CREATE TABLE Allergeen
     ,Naam                VARCHAR(100) NOT NULL
     ,Omschrijving        VARCHAR(255) NOT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
-    ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking           VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 );
@@ -101,7 +102,7 @@ CREATE TABLE Leverancier
     ,Mobiel              VARCHAR(20) NOT NULL
     ,ContactId           INT UNSIGNED NULL DEFAULT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
-    ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking           VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
     -- Twee leveranciers mogen niet hetzelfde mobiele nummer hebben
@@ -126,7 +127,7 @@ CREATE TABLE Magazijn
     ,VerpakkingsEenheid  DECIMAL(4,1) NOT NULL
     ,AantalAanwezig      INT NULL DEFAULT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
-    ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking           VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
     ,CONSTRAINT FK_Magazijn_ProductId FOREIGN KEY (ProductId) REFERENCES Product(Id) ON DELETE CASCADE ON UPDATE CASCADE
@@ -147,7 +148,7 @@ CREATE TABLE ProductPerAllergeen
     ,ProductId           INT UNSIGNED NOT NULL
     ,AllergeenId         INT UNSIGNED NOT NULL
     ,IsActief            BIT NOT NULL DEFAULT 1
-    ,Opmerking           VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking           VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd      DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
     ,CONSTRAINT FK_ProductPerAllergeen_ProductId FOREIGN KEY (ProductId) REFERENCES Product(Id) ON DELETE CASCADE ON UPDATE CASCADE
@@ -172,7 +173,7 @@ CREATE TABLE ProductPerLeverancier
     ,Aantal                      INT NOT NULL
     ,DatumEerstVolgendeLevering  DATE NULL DEFAULT NULL
     ,IsActief                    BIT NOT NULL DEFAULT 1
-    ,Opmerking                   VARCHAR(255) NULL DEFAULT NULL
+    ,Opmerking                   VARCHAR(250) NULL DEFAULT NULL
     ,DatumAangemaakt             DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
     ,DatumGewijzigd              DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
     ,CONSTRAINT FK_ProductPerLeverancier_LeverancierId FOREIGN KEY (LeverancierId) REFERENCES Leverancier(Id) ON DELETE CASCADE ON UPDATE CASCADE
@@ -380,6 +381,7 @@ VALUES (1, 1, 2, 1, NULL, NOW(6), NOW(6))
 -- ******     **********     **********		**************
 -- 01         13-09-2026     KadhimH		17 rijen gevoegd met insert aan tabel ProductPerLeverancier 
 -- 02         27-11-2026     FlorianvdM		Rij 18 toegevoegd: Hom Ken Food levert Drop ninja's
+-- 03         11-12-2026     FlorianvdM		Leverdata aangepast naar april 2023 (testdata opdracht 4)
 **********************************************************************************/ 
 INSERT INTO ProductPerLeverancier
 (
@@ -394,21 +396,21 @@ INSERT INTO ProductPerLeverancier
     ,DatumAangemaakt
     ,DatumGewijzigd
 )
-VALUES (1, 1, 1, '2024-11-09', 23, '2024-11-16', 1, NULL, NOW(6), NOW(6))
-      ,(2, 1, 1, '2024-11-18', 21, '2024-11-25', 1, NULL, NOW(6), NOW(6))
-      ,(3, 1, 2, '2024-11-09', 12, '2024-11-16', 1, NULL, NOW(6), NOW(6))
-      ,(4, 1, 3, '2024-11-10', 11, '2024-11-17', 1, NULL, NOW(6), NOW(6))
-      ,(5, 2, 4, '2024-11-14', 16, '2024-11-21', 1, NULL, NOW(6), NOW(6))
-      ,(6, 2, 4, '2024-11-21', 23, '2024-11-28', 1, NULL, NOW(6), NOW(6))
-      ,(7, 2, 5, '2024-11-14', 45, '2024-11-21', 1, NULL, NOW(6), NOW(6))
-      ,(8, 2, 6, '2024-11-14', 30, '2024-11-21', 1, NULL, NOW(6), NOW(6))
-      ,(9, 3, 7, '2024-11-12', 12, '2024-11-19', 1, NULL, NOW(6), NOW(6))
-      ,(10, 3, 7, '2024-11-19', 23, '2024-11-26', 1, NULL, NOW(6), NOW(6))
-      ,(11, 3, 8, '2024-11-10', 12, '2024-11-17', 1, NULL, NOW(6), NOW(6))
-      ,(12, 3, 9, '2024-11-11', 1, '2024-11-18', 1, NULL, NOW(6), NOW(6))
-      ,(13, 4, 10, '2024-11-16', 24, '2024-11-30', 1, NULL, NOW(6), NOW(6))
-      ,(14, 5, 11, '2024-11-10', 47, '2024-11-17', 1, NULL, NOW(6), NOW(6))
-      ,(15, 5, 11, '2024-11-19', 60, '2024-11-26', 1, NULL, NOW(6), NOW(6))
-      ,(16, 5, 12, '2024-11-11', 45, NULL, 1, NULL, NOW(6), NOW(6))
-      ,(17, 5, 13, '2024-11-12', 23, NULL, 1, NULL, NOW(6), NOW(6))
-      ,(18, 7, 14, '2024-11-14', 20, NULL, 1, NULL, NOW(6), NOW(6));
+VALUES (1, 1, 1, '2023-04-09', 23, '2023-04-16', 1, NULL, NOW(6), NOW(6))
+      ,(2, 1, 1, '2023-04-18', 21, '2023-04-25', 1, NULL, NOW(6), NOW(6))
+      ,(3, 1, 2, '2023-04-09', 12, '2023-04-16', 1, NULL, NOW(6), NOW(6))
+      ,(4, 1, 3, '2023-04-10', 11, '2023-04-17', 1, NULL, NOW(6), NOW(6))
+      ,(5, 2, 4, '2023-04-14', 16, '2023-04-21', 1, NULL, NOW(6), NOW(6))
+      ,(6, 2, 4, '2023-04-21', 23, '2023-04-28', 1, NULL, NOW(6), NOW(6))
+      ,(7, 2, 5, '2023-04-14', 45, '2023-04-21', 1, NULL, NOW(6), NOW(6))
+      ,(8, 2, 6, '2023-04-14', 30, '2023-04-21', 1, NULL, NOW(6), NOW(6))
+      ,(9, 3, 7, '2023-04-12', 12, '2023-04-19', 1, NULL, NOW(6), NOW(6))
+      ,(10, 3, 7, '2023-04-19', 23, '2023-04-26', 1, NULL, NOW(6), NOW(6))
+      ,(11, 3, 8, '2023-04-10', 12, '2023-04-17', 1, NULL, NOW(6), NOW(6))
+      ,(12, 3, 9, '2023-04-11', 1, '2023-04-18', 1, NULL, NOW(6), NOW(6))
+      ,(13, 4, 10, '2023-04-16', 24, '2023-04-30', 1, NULL, NOW(6), NOW(6))
+      ,(14, 5, 11, '2023-04-10', 47, '2023-04-17', 1, NULL, NOW(6), NOW(6))
+      ,(15, 5, 11, '2023-04-19', 60, '2023-04-26', 1, NULL, NOW(6), NOW(6))
+      ,(16, 5, 12, '2023-04-11', 45, NULL, 1, NULL, NOW(6), NOW(6))
+      ,(17, 5, 13, '2023-04-12', 23, NULL, 1, NULL, NOW(6), NOW(6))
+      ,(18, 7, 14, '2023-04-14', 20, NULL, 1, NULL, NOW(6), NOW(6));
