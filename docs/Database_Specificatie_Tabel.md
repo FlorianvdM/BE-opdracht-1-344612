@@ -18,7 +18,7 @@ Beschrijving: Bevat de basisgegevens van alle snoepgoedproducten.
 | `Naam` | VARCHAR | 100 | Nee | - | - | Naam van het snoepgoedproduct |
 | `Barcode` | VARCHAR | 20 | Nee | - | - | Unieke streepjescode (EAN) |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of het product nog wordt gemaakt (0 = niet meer) |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -36,7 +36,7 @@ Beschrijving: Bevat de contact- en identificatiegegevens van leveranciers.
 | `Mobiel` | VARCHAR | 20 | Nee | UNIQUE | - | Mobiel telefoonnummer contactpersoon (twee leveranciers mogen niet hetzelfde nummer hebben) |
 | `ContactId` | INT UNSIGNED | 10 | Ja | FK naar `Contact(Id)` | NULL | Adres van de leverancier. NULL = er is geen adres bekend (bijv. Hom Ken Food) |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -57,7 +57,7 @@ Beschrijving: Bevat de adresgegevens van een leverancier (nieuw in opdracht 03).
 | `Postcode` | VARCHAR | 7 | Nee | - | - | Postcode |
 | `Stad` | VARCHAR | 100 | Nee | - | - | Plaatsnaam |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -72,7 +72,7 @@ Beschrijving: Bevat de lijst met bekende allergenen die in snoepgoed kunnen voor
 | `Naam` | VARCHAR | 100 | Nee | - | - | Naam van het allergeen (bijv. Gluten, Soja) |
 | `Omschrijving` | VARCHAR | 255 | Nee | - | - | Beschrijving van het allergeen |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -90,7 +90,7 @@ Beschrijving: Bevat de actuele voorraad en verpakkingseenheid van producten in h
 | `VerpakkingsEenheid` | DECIMAL | 4,1 | Nee | - | - | Gewicht per verpakkingseenheid in kg |
 | `AantalAanwezig` | INT | 10 | Ja | - | NULL | Aantal verpakkingen op voorraad (NULL wordt in de website als 0 getoond) |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -108,7 +108,7 @@ Beschrijving: Koppeltabel tussen producten en allergenen (veel-op-veel relatie).
 | `ProductId` | INT UNSIGNED | 10 | Nee | FK naar `Product(Id)` | - | Referentie naar product |
 | `AllergeenId` | INT UNSIGNED | 10 | Nee | FK naar `Allergeen(Id)` | - | Referentie naar allergeen |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -130,7 +130,7 @@ Beschrijving: Registreert leveringen van producten door leveranciers inclusief v
 | `Aantal` | INT | 10 | Nee | - | - | Aantal geleverde eenheden |
 | `DatumEerstVolgendeLevering` | DATE | - | Ja | - | NULL | Verwachte datum van eerstvolgende levering |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
-| `Opmerking` | VARCHAR | 255 | Ja | - | NULL | Optionele opmerkingen |
+| `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
 | `DatumGewijzigd` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van laatste wijziging |
 
@@ -144,7 +144,7 @@ Beschrijving: Registreert leveringen van producten door leveranciers inclusief v
 
 | Relatie | Soort | Uitleg |
 |---|---|---|
-| `Product` en `Magazijn` | 1 op 1 | Elk product heeft één voorraadregel in het magazijn |
+| `Product` en `Magazijn` | 1 op 0 of 1 | Een product heeft geen of één voorraadregel in het magazijn (Drop ninja's ligt niet in het magazijn) |
 | `Product` en `Allergeen` | veel op veel | Via de koppeltabel `ProductPerAllergeen` |
 | `Leverancier` en `Contact` | veel op 1 (optioneel) | Een leverancier heeft nul of één adres in `Contact`. Is `ContactId` NULL, dan is er geen adres bekend |
 | `Product` en `Leverancier` | veel op veel | Via de koppeltabel `ProductPerLeverancier`, met per levering een datum en aantal |
@@ -181,8 +181,6 @@ Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedure
 ## 5. Wijzigingen per opdracht
 
 **Opdracht 02**
-
-
 - Het veld `Opmerking` is van `VARCHAR(250)` naar `VARCHAR(255)` gewijzigd, zoals de opdracht vraagt.
 - Er is een zesde leverancier toegevoegd: **Quality Street** (nog geen leveringen, nodig voor user story 1, scenario 02).
 - Het product **Winegums** staat op `IsActief = 0` (nodig voor user story 2, scenario 02).
@@ -199,3 +197,5 @@ Alle gegevens voor de website worden opgehaald of gewijzigd met stored procedure
 - `ProductPerLeverancier` rij 18: Hom Ken Food levert Drop ninja's.
 - In de stored procedures wordt `IsActief` gebruikt: alleen actieve producten, allergenen en koppelingen komen in het overzicht.
 - Pagination (max 4 per pagina) toegevoegd aan Overzicht Magazijn Jamin, Overzicht leveranciers en Geleverde producten, met 5 nieuwe stored procedures.
+- Opmerking is weer `VARCHAR(250)` in alle tabellen, zoals opdracht 4 vraagt.
+- De leverdata in `ProductPerLeverancier` staan nu in april 2023, net als in de testdata van opdracht 4.
